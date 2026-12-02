@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="하루인테리어">
+  <rect width="64" height="64" rx="18" fill="#F5C400"/>
+  <path d="M21 31a11 11 0 0 1 22 0z" fill="#fff"/>
+  <g stroke="#2B2420" stroke-width="3" stroke-linecap="round">
+    <path d="M32 12.5v4M18.6 18.1l2.8 2.8M45.4 18.1l-2.8 2.8"/>
+  </g>
+  <rect x="11" y="31" width="42" height="5" rx="2.5" fill="#2B2420"/>
+  <path d="M16 36v13.5a2.5 2.5 0 0 0 2.5 2.5h27a2.5 2.5 0 0 0 2.5-2.5V36" fill="none" stroke="#2B2420" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M32 37v15" stroke="#2B2420" stroke-width="3"/>
+  <path d="M27.5 41v4M36.5 41v4" stroke="#2B2420" stroke-width="3" stroke-linecap="round"/>
+</svg>
