@@ -13,7 +13,7 @@ export const metadata = {
 export const viewport = {width:'device-width',initialScale:1,themeColor:'#ffffff'};
 export default function RootLayout({children}) {
   return <html lang="ko"><body><Header/>{children}<footer className="footer"><div className="wrap footerInner">
-    <div><Brand/><p>박근호 · 싱크대 수리와 주방 부분 리폼</p><p>전화 · 문자 상담 <a href={phoneHref}>{phone}</a></p></div>
+    <div><Brand/><p>대표: 박근호 · 싱크대 수리와 주방 부분 리폼</p><p>사업자등록번호: 492-09-03209</p><p>전화 · 문자 상담 <a href={phoneHref}>{phone}</a></p></div>
     <nav aria-label="하단 메뉴"><Link href="/cases">시공 사례</Link><Link href="/guide">사진 준비 안내</Link></nav>
   </div></footer>
     <div className="contactBar" role="group" aria-label="전화 · 문자 상담">
