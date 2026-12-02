@@ -178,3 +178,39 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .brand{color:#2b2420}.brand img{border-radius:10px}.brandSoft{font-weight:600;color:#7a6a52}
 .primary{background:#f5c400;color:#1d1a12;border-radius:999px;font-weight:800}.primary:hover{background:#ffd21f}
 body{background:#f7f4ec}
+
+
+/* 전화 · 문자 상담: fixed bar on phones */
+.contactBar { display: none; }
+@media (max-width: 767px) {
+  .contactBar {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    z-index: 60;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 8px;
+    border-radius: 999px;
+    background: rgba(29, 26, 18, 0.88);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.45);
+  }
+  .contactBar a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .contactBarCall { background: #f5c400; color: #1d1a12; }
+  .contactBarSms { background: rgba(255, 255, 255, 0.12); color: #fff; }
+  /* keep the footer clear of the bar */
+  .footerInner { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+}
+.footer p a { font-weight: 800; color: inherit; text-decoration: underline; text-underline-offset: 3px; }

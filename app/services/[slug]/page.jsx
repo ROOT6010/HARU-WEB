@@ -4,7 +4,8 @@ import { cases, caseById, photo, services, serviceById, serviceBySlug, servicePa
 import { landings } from '../../../lib/service-landings.mjs';
 import { photoGuides } from '../../../lib/guide.mjs';
 import { Scrub, RiseLines, RollText, InView } from '../../../components/premium/Motion';
-import { Arrow, CameraIcon, Star, TitleCard, PhotoCtaCard } from '../../../components/premium/Blocks';
+import { Arrow, CameraIcon, ContactButtons, Star, TitleCard, PhotoCtaCard } from '../../../components/premium/Blocks';
+import { phone } from '../../../lib/brand.mjs';
 import { display } from '../../../components/premium/fonts';
 import s from '../../../components/premium/premium.module.css';
 import CaseGallery from './CaseGallery';
@@ -143,16 +144,15 @@ export default async function ServiceLanding({ params }) {
           <RollText text="PHOTO GUIDE" />
         </Link>
         <div className={s.split}>
-          <p className={s.labelSmall} style={{ color: 'rgba(255,255,255,0.7)' }}>상담 전에 준비할 것</p>
+          <p className={s.labelSmall} style={{ color: 'rgba(255,255,255,0.7)' }}>전화 · 문자 상담 {phone}</p>
           <div>
             <h2 id="guide-title" className={s.contactTitle}>사진 두 장이면<br />설명이 쉬워져요.</h2>
             <div className={styles.guidePhotos}>
               <figure><img src={photo('extended-kitchen', 'before', 'small')} width="640" height="420" loading="lazy" alt="수납장과 조리대 옆 공간이 함께 보이는 주방 전경" /><figcaption>주방 전체 모습</figcaption></figure>
               <figure><img src={photo(guide.id, 'before')} width="640" height="420" loading="lazy" alt={guide.title + ' 촬영 예시'} /><figcaption>{guide.title}</figcaption></figure>
             </div>
-            <div className={s.btnRow} style={{ marginTop: 28 }}>
-              <Link href={guidePath} data-cta={service.id + '_guide_close'} className={s.btnOnBlue}><CameraIcon />{service.short} 촬영 예시 보기</Link>
-            </div>
+            <ContactButtons tone="dark" cta={service.id + '_close'} className={s.contactBtnsTop} />
+            <Link href={guidePath} data-cta={service.id + '_guide_close'} className={s.contactGuide}><CameraIcon />{service.short} 촬영 예시 보기</Link>
           </div>
         </div>
       </div>

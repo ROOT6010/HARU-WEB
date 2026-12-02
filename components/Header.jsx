@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import Brand from './Brand';
 import { serviceBySlug } from '../lib/portfolio.mjs';
+import { phoneHref, smsHref } from '../lib/brand.mjs';
 
 const sections = [['/#services','시공 분야'],['/cases','시공 사례'],['/#about','하루 소개']];
 export default function Header() {
@@ -33,10 +34,10 @@ export default function Header() {
       <Brand /><nav aria-label="주 메뉴" className="desktopNav">{links}</nav>
       <div className="headerActions">{currentService
         ? <a className="serviceHeaderLink" href="#cases" onClick={() => setOpen(false)}>시공 전후 보기</a>
-        : <Link className="primary headerCta" href="/guide" onClick={() => setOpen(false)}>사진 준비 안내</Link>}
+        : <a className="primary headerCta" href={phoneHref} data-cta="header_call" onClick={() => setOpen(false)}>전화 상담</a>}
         <button ref={menuButton} type="button" className="menuButton" aria-label={open?'메뉴 닫기':'메뉴 열기'} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)}><span aria-hidden="true"/><span aria-hidden="true"/><span aria-hidden="true"/></button>
       </div>
     </div>
-    <nav aria-label="모바일 메뉴" id="mobile-menu" className="mobileNav" hidden={!open}>{links}</nav>
+    <nav aria-label="모바일 메뉴" id="mobile-menu" className="mobileNav" hidden={!open}>{links}<a href={phoneHref} data-cta="menu_call">전화 상담</a><a href={smsHref} data-cta="menu_sms">문자 상담</a></nav>
   </header>;
 }

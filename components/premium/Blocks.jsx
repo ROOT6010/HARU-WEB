@@ -4,9 +4,33 @@
 import Link from 'next/link';
 import { InView } from './Motion';
 import s from './premium.module.css';
+import { phone, phoneHref, smsHref } from '../../lib/brand.mjs';
 
 export function Arrow() {
   return <svg width="18" height="10" viewBox="0 0 18 10" fill="none" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4" stroke="currentColor" strokeWidth="1.2" /></svg>;
+}
+
+export function PhoneIcon() {
+  return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M5 4h3.5l1.6 4.2-2.2 1.4a11 11 0 0 0 6.5 6.5l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z" />
+  </svg>;
+}
+
+export function MessageIcon() {
+  return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5z" />
+    <path d="M8.5 9.5h7M8.5 12.5h4.5" />
+  </svg>;
+}
+
+// 전화 상담 + 문자 상담 buttons. tone="light" on glass/white, tone="dark" on the dark band.
+export function ContactButtons({ tone = 'light', cta = 'contact', className = '' }) {
+  const call = tone === 'dark' ? s.btnOnBlue : s.btnPrimary;
+  const text = tone === 'dark' ? s.btnGhost : s.btnLine;
+  return <div className={s.btnRow + ' ' + className}>
+    <a href={phoneHref} className={call} data-cta={cta + '_call'} aria-label={'전화 상담 ' + phone}><PhoneIcon />전화 상담</a>
+    <a href={smsHref} className={text} data-cta={cta + '_sms'} aria-label={'문자 상담 ' + phone}><MessageIcon />문자 상담</a>
+  </div>;
 }
 
 export function CameraIcon() {
@@ -73,6 +97,9 @@ export function PhotoCtaCard({ title, sub, href, label, cta }) {
       <p className={s.ctaTitle}>{title}</p>
       <p className={s.ctaSub}>{sub}</p>
     </div>
-    <Link href={href} className={s.btnPrimary + ' ' + s.ctaBtn} data-cta={cta}><CameraIcon />{label}</Link>
+    <div className={s.ctaBtns}>
+      <ContactButtons cta={cta} className={s.ctaBtnRow} />
+      <Link href={href} className={s.ctaGuide} data-cta={cta}><CameraIcon />{label}</Link>
+    </div>
   </InView>;
 }

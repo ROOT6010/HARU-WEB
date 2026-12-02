@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Scrub, RiseLines, RollText } from './Motion';
-import { Arrow, CameraIcon, Star } from './Blocks';
+import { Arrow, CameraIcon, ContactButtons, Star } from './Blocks';
+import { phone } from '../../lib/brand.mjs';
 import { photo } from '../../lib/portfolio.mjs';
 import s from './premium.module.css';
 
@@ -50,11 +51,12 @@ export function ContactBand({ href, cta, title, sub, label }) {
     <div className={s.wrap} style={{ position: 'relative' }}>
       <Link href={href} className={s.contactBig} aria-label={label} data-cta={cta + '_title'}><RollText text="PHOTO GUIDE" /></Link>
       <div className={s.split}>
-        <p className={s.labelSmall} style={{ color: 'rgba(255,255,255,0.7)' }}>상담 전에 준비할 것</p>
+        <p className={s.labelSmall} style={{ color: 'rgba(255,255,255,0.7)' }}>전화 · 문자 상담 {phone}</p>
         <div>
           <h2 id="contact-title" className={s.contactTitle}>{title}</h2>
           <p className={s.contactSub}>{sub}</p>
-          <div className={s.btnRow}><Link href={href} className={s.btnOnBlue} data-cta={cta}><CameraIcon />{label}</Link></div>
+          <ContactButtons tone="dark" cta={cta} />
+          <Link href={href} className={s.contactGuide} data-cta={cta}><CameraIcon />{label}</Link>
         </div>
       </div>
     </div>

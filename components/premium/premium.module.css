@@ -2669,3 +2669,34 @@ button:hover .rollChar {
   .glass:not(.titleCard) { backdrop-filter: blur(16px); background: rgba(255, 255, 255, 0.62); }
   .heroBg { transform: none; }
 }
+
+
+/* ── 전화 · 문자 상담 ─────────────────── */
+.ctaBtns { grid-area: btn; display: grid; gap: 10px; }
+.ctaBtnRow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ctaBtnRow > a { min-height: 52px; padding: 0 12px; }
+.ctaGuide {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sub);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.ctaGuide svg { width: 16px; height: 16px; }
+.contactGuide {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  font-size: 14px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.78);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.contactGuide svg { width: 16px; height: 16px; }
+.contactBtnsTop { margin-top: 28px; }
