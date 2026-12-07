@@ -99,7 +99,7 @@ export default async function ServiceLanding({ params }) {
             <RiseLines id="panel-title" className={s.title} lines={reveal.title} />
             <InView><p className={s.body + ' ' + s.fade}>{reveal.lines.join(' ')}</p></InView>
             <figure className={styles.board}>
-              <img src={'/workshop/' + reveal.image + '.webp'} alt={reveal.alt} width={reveal.width} height={reveal.height} loading="lazy" decoding="async" />
+              <img src={reveal.imageSrc || '/workshop/' + reveal.image + '.webp'} alt={reveal.alt} width={reveal.width} height={reveal.height} loading="lazy" decoding="async" />
               <figcaption>{reveal.caption}</figcaption>
             </figure>
             <div className={s.btnRow}>
